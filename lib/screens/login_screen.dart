@@ -2,9 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../ controllers/home_controller.dart';
 
-
 class LoginScreen extends StatelessWidget {
-  final homeController = Get.put(HomeController());  // GetController ইনজেক্ট করা
+  final homeController = Get.put(HomeController()); // GetController ইনজেক্ট করা
   final usernameController = TextEditingController();
   final passwordController = TextEditingController();
 
@@ -29,7 +28,10 @@ class LoginScreen extends StatelessWidget {
             SizedBox(height: 20),
             ElevatedButton(
               onPressed: () {
-                homeController.login(usernameController.text, passwordController.text);
+                homeController.login(
+                  usernameController.text,
+                  passwordController.text,
+                );
               },
               child: Text("Login"),
             ),

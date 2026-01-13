@@ -3,9 +3,8 @@ import 'package:get/get.dart';
 
 import '../ controllers/home_controller.dart';
 
-
 class HomeScreen extends StatelessWidget {
-  final homeController = Get.put(HomeController());  // GetController ইনজেক্ট করা
+  final homeController = Get.put(HomeController()); // GetController ইনজেক্ট করা
 
   @override
   Widget build(BuildContext context) {

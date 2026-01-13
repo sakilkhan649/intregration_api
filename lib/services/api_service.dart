@@ -1,25 +1,23 @@
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../helpers/shared_preferences_helper.dart';
-import 'api_checker.dart';  // ApiChecker ইম্পোর্ট
+import 'api_checker.dart'; // ApiChecker ইম্পোর্ট
 
 class ApiService {
-  final String baseUrl = "https://example.com/api";  // আপনার API URL দিন
+  final String baseUrl = "https://example.com/api"; // আপনার API URL দিন
 
   // API Endpoint for Login
   Future<Map<String, dynamic>> login(String username, String password) async {
     // ইন্টারনেট কানেক্টিভিটি চেক
-    bool isConnected = await ApiChecker.isConnected();  // এখানে ApiChecker কল করা হচ্ছে
+    bool isConnected =
+        await ApiChecker.isConnected(); // এখানে ApiChecker কল করা হচ্ছে
     if (!isConnected) {
       throw Exception('No internet connection');
     }
 
     final response = await http.post(
       Uri.parse('$baseUrl/login'),
-      body: json.encode({
-        'username': username,
-        'password': password,
-      }),
+      body: json.encode({'username': username, 'password': password}),
       headers: {"Content-Type": "application/json"},
     );
 
@@ -37,7 +35,8 @@ class ApiService {
 
   // API Endpoint for Logout
   Future<void> logout() async {
-    bool isConnected = await ApiChecker.isConnected();  // এখানে ApiChecker কল করা হচ্ছে
+    bool isConnected =
+        await ApiChecker.isConnected(); // এখানে ApiChecker কল করা হচ্ছে
     if (!isConnected) {
       throw Exception('No internet connection');
     }
@@ -48,7 +47,8 @@ class ApiService {
 
   // API Endpoint for fetching user data
   Future<Map<String, dynamic>> getUserData() async {
-    bool isConnected = await ApiChecker.isConnected();  // এখানে ApiChecker কল করা হচ্ছে
+    bool isConnected =
+        await ApiChecker.isConnected(); // এখানে ApiChecker কল করা হচ্ছে
     if (!isConnected) {
       throw Exception('No internet connection');
     }
@@ -63,7 +63,7 @@ class ApiService {
       Uri.parse('$baseUrl/user'),
       headers: {
         'Authorization': 'Bearer $token',
-        "Content-Type": "application/json"
+        "Content-Type": "application/json",
       },
     );
 
